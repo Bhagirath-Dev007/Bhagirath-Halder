@@ -1,124 +1,53 @@
-# 👨‍💻 Bhagirath Halder Portfolio
+﻿# Bhagirath Halder
 
-A modern, high-performance **Frontend Developer Portfolio** showcasing real-world projects, WordPress expertise, and responsive UI development.
+**Frontend Developer & WordPress Specialist** · [View the live portfolio](https://bhagirathhalder.co.uk/)
 
-🔗 **Live Portfolio:** [https://bhagirathhalder.free.nf/](https://bhagirathhalder.free.nf/)
-🔗 **GitHub:** https://github.com/Bhagirath-Dev007/
+A selection of WordPress and Wix Studio projects I worked on at Nightowl Tech Solutions. The portfolio pairs each project with a short brief, a preview and a link to the live site. It also covers my experience, services and ways to get in touch.
 
----
-<img width="1902" height="913" alt="image" src="https://github.com/user-attachments/assets/5860f31e-099e-49d7-a35f-710b33c4949b" />
+[![Bhagirath Halder portfolio preview](public/portfolio-preview.jpg)](https://bhagirathhalder.co.uk/)
 
+## How it works
 
-## 🚀 About Me
+The site uses the Next.js App Router, React, strict TypeScript and Tailwind CSS. Server Components render the page content. Client components handle navigation, project interactions and motion. The interface supports keyboard navigation and respects reduced motion preferences.
 
-I'm a results-driven **Frontend Web Developer with 3+ years of experience** building fast, responsive, and user-friendly websites.
+## Local development
 
-I specialize in:
+Use Node.js 26.15.1 as specified in `.nvmrc` and npm.
 
-* WordPress Development (Themes, Plugins, Elementor)
-* Figma to Pixel-Perfect UI
-* Performance Optimization & Speed Improvements
-* API Integration & Dynamic Web Features
-
----
-
-## ✨ Key Features
-
-* ⚡ **Fast & Optimized Websites** (90+ PageSpeed focus)
-* 🎨 **Pixel-Perfect UI from Figma Designs**
-* 📱 **Fully Responsive Design**
-* 🔌 **API Integration (Booking, Dynamic Data)**
-* 🧩 **Custom WordPress Development**
-* 🚀 **Real Client Projects (Production Ready)**
-
----
-
-## 🛠️ Tech Stack
-
-### 💻 Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-* jQuery
-* Bootstrap
-
-### 🧩 CMS & Tools
-
-* WordPress
-* Elementor
-* Custom Plugin Development
-
-### 🎨 Design
-
-* Figma to WordPress
-* UI/UX Design
-* Photoshop
-
-### ⚡ Optimization
-
-* PageSpeed Optimization
-* Core Web Vitals
-* Mobile Optimization
-
----
-
-## 🌐 Featured Projects
-
-### 🔹 Zentrum Holidays
-
-Travel booking platform with third-party API integration
-👉 https://zentrumholidays.com/
-
-### 🔹 BiggBoon
-
-Custom WordPress e-commerce website with responsive design
-👉 https://biggboon.com/
-
-### 🔹 Industrial Winch EU
-
-Professional industrial product website
-👉 https://industrialwinch.eu/
-
-### 🔹 Orchid Taxi
-
-Service-based website with booking functionality
-👉 https://orchid.taxi/
-
----
-
-## 📦 Installation
-
-```bash
-git clone [https://github.com/Bhagirath-Dev007/your-repo.git](https://github.com/Bhagirath-Dev007/Bhagirath-Halder.git)
-cd your-repo
-npm install
+```sh
+git clone https://github.com/Bhagirath-Dev007/Bhagirath-Halder.git
+cd Bhagirath-Halder
+npm ci
 npm run dev
 ```
 
----
+Open [localhost on port 3000](http://127.0.0.1:3000). No environment variables are required for local development.
 
-## ⚠️ Important Note (GSAP)
+## Updating the portfolio
 
-This project uses **GSAP animations** for enhanced UI/UX.
+| Location                                   | Contents                                                        |
+| ------------------------------------------ | --------------------------------------------------------------- |
+| [src/content/site.ts](src/content/site.ts) | Project entries, skills, experience, services and contact links |
+| [src/app/page.tsx](src/app/page.tsx)       | Section layout, introductory copy and footer                    |
+| [src/components](src/components)           | Navigation, hero scene, gallery and interactive behavior        |
+| [src/app/globals.css](src/app/globals.css) | Design tokens, typography and responsive styles                 |
+| [public](public)                           | Project previews, portraits, social preview and résumé          |
 
-Some advanced GSAP plugins may require a **Club GSAP license** for production use.
+## Verification
 
-🔗 https://gsap.com/docs/v3/Installation/
+Install Playwright’s Chromium headless shell once. Build the production site before running the browser tests.
 
----
+```sh
+npx playwright install chromium --only-shell
+npm run lint
+npm run typecheck
+npm run format:check
+npm run build
+npm run test:e2e
+```
 
-## 📬 Contact
+Playwright starts the production server on port 3131. The tests cover responsive layouts, keyboard navigation, reduced motion, project links and metadata. Screenshots are saved in `test-results/`.
 
-* 📧 Email: [bhagirathhalder59@gmail.com](mailto:bhagirathhalder59@gmail.com)
-* 📱 Phone: +91-8920077615
-* 📍 Location: Ghaziabad, Uttar Pradesh
-* 💼 LinkedIn: https://www.linkedin.com/
+## Deployment
 
----
-
-## 💡 Final Note
-
-This portfolio highlights my real-world development experience, client projects, and frontend expertise.
-
-If you're looking for someone who can build **fast, responsive, and conversion-focused websites**, feel free to connect 🚀
+Run `npm run build` followed by `npm start` on a Node.js host. The production origin defaults to [bhagirathhalder.co.uk](https://bhagirathhalder.co.uk/). For a different domain, set `SITE_URL` before building so canonical links, social metadata, the sitemap and robots.txt use the same origin.
